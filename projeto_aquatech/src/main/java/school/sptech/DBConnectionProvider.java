@@ -13,7 +13,7 @@ public class DBConnectionProvider {
         String port = envOrDefault("DB_PORT", "3306");
         String dbName = envOrDefault("DB_NAME", "aquashield");
         String user = envOrDefault("DB_USER", "root");
-        String password = envOrDefault("DB_PASSWORD", "@K8m1m4v3a12");
+        String password = envOrDefault("DB_PASSWORD", "suasenha");
 
         BasicDataSource basicDataSource = new BasicDataSource();
         basicDataSource.setUrl("jdbc:mysql://" + host + ":" + port + "/" + dbName + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC");

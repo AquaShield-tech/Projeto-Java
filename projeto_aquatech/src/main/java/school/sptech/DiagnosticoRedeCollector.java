@@ -7,6 +7,7 @@ import oshi.hardware.NetworkIF;
 import java.net.InetAddress;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 
 public class DiagnosticoRedeCollector {
@@ -89,12 +90,12 @@ public class DiagnosticoRedeCollector {
                 int errosCiclo = (int) Math.max(0L, errosDepois - errosAntes);
 
                 Double latenciaMs = medirLatenciaMs(HOST_ALVO_LATENCIA);
-                Timestamp janelaHora = obterJanelaAtual();
+                Timestamp dataHoraAtual = obterTimestampAtual();
 
                 connection.update(
                         SQL_TELEMETRIA_REDE,
                         idMaquina,
-                        janelaHora,
+                        dataHoraAtual,
                         arredondar2Casas(downloadMbps),
                         arredondar2Casas(uploadMbps),
                         latenciaMs,
@@ -102,7 +103,7 @@ public class DiagnosticoRedeCollector {
                 );
 
                 System.out.printf("[%s] Rede salva | Down: %.2f Mbps | Up: %.2f Mbps | Latencia: %s | Erros: %d%n",
-                        janelaHora,
+                        dataHoraAtual,
                         downloadMbps,
                         uploadMbps,
                         latenciaMs != null ? String.format("%.2f ms", latenciaMs) : "N/A",
@@ -118,10 +119,10 @@ public class DiagnosticoRedeCollector {
         }
     }
 
-    private Timestamp obterJanelaAtual() {
-        LocalDateTime agora = LocalDateTime.now().withNano(0);
-        int segundoAlinhado = (agora.getSecond() / 5) * 5;
-        return Timestamp.valueOf(agora.withSecond(segundoAlinhado));
+    private Timestamp obterTimestampAtual() {
+        ZoneId fusoBrasil = ZoneId.of("America/Sao_Paulo");
+        LocalDateTime agoraLocal = LocalDateTime.now(fusoBrasil).withNano(0);
+        return Timestamp.valueOf(agoraLocal);
     }
 
     private Double medirLatenciaMs(String host) {
