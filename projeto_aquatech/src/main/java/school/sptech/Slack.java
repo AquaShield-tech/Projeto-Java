@@ -20,7 +20,7 @@ import java.util.Locale;
 
 public class Slack {
 
-    private static final String WEBHOOK_URL = "WEBHOOK_AQUI";
+    private static final String WEBHOOK_URL = System.getenv("SLACK_WEBHOOK_URL");
 
     // Cliente responsável pelo envio das mensagens
     private static final HttpClient CLIENT = HttpClient.newHttpClient();
